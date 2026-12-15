@@ -1,0 +1,6 @@
+// Trains the networks that ship with the pages and writes their weights to src/models.
+import { NEW, Cnn, example, score, WORDS } from '../src/engine/deep.js'; import { rng } from '../src/engine/net.js'; import { pack } from '../src/engine/tape.js'; import { writeFileSync } from 'node:fs';
+const [id, steps = 1500, seed = 1, lr = 0.006, B = 16] = process.argv.slice(2).map((v, i) => (i ? +v : v)), m = NEW[id](seed), r = rng(seed + 900), t0 = performance.now(); let s = 0;
+for (let i = 1; i <= steps; i++) { s += m.train(id === 'cnn' ? Cnn.batch(r, B) : Array.from({ length: B }, () => example(r)), lr * Math.min(1, i / 50) * (i > steps * 0.7 ? 0.3 : 1)); if (i % Math.ceil(steps / 6) === 0) { console.log(id, i, 'loss', (s / Math.ceil(steps / 6)).toFixed(3), JSON.stringify(score(m, rng(7), 120)), `${((performance.now() - t0) / 1000).toFixed(1)}s`); s = 0; } }
+console.log('params', m.params, 'words', WORDS.length); if (id !== 'cnn') console.log('by filler', [0, 1, 2, 3, 4, 5, 6, 7].map(k => { const q = score(m, rng(50), 96, k); return `${k}:${Math.round(q.acc * 100)}/${Math.round(q.who * 100)}`; }).join(' '));
+writeFileSync(new URL(`../src/models/${id}.json`, import.meta.url), JSON.stringify(pack(m.ps)));

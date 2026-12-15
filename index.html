@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deep learning lab: from perceptron to Transformer</title>
+<meta name="description" content="See inside real neural networks in 3D: perceptron, ANN, CNN, RNN, LSTM, GRU and Transformer. By HCL GUVI.">
+<meta name="claude:search" content="An interactive 3D playground for deep learning with real physics and sound. Build a perceptron and an ANN, slide filters over a picture in a CNN, open the gates of an RNN, LSTM and GRU, and follow attention through a Transformer. Every network is real and runs in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<div id="view"><canvas id="scene" aria-label="3D neural network. Click a neuron to open it, pull a neuron to move it, drag the background to look around."></canvas><div id="labels"></div><canvas id="deep" aria-label="3D view of the network. Drag to look around."></canvas><div id="dtags"></div></div>
+<a id="logo" href="#perceptron" aria-label="HCL GUVI, deep learning lab home"><img src="/src/assets/hcl-guvi.png" alt="HCL GUVI" width="480" height="100"></a>
+<nav id="top" class="seg" aria-label="Pages"><a href="#perceptron">Perceptron</a><a href="#ann">ANN</a><a href="#cnn">CNN</a><a href="#rnn">RNN</a><a href="#lstm">LSTM</a><a href="#gru">GRU</a><a href="#transformer">Transformer</a></nav>
+<div id="tools"><button type="button" id="wts"></button><button type="button" id="cam"></button><button type="button" id="mute"></button></div>
+<main id="panel"><h1 tabindex="-1"></h1><p id="leadText"></p><div id="learn" hidden><span>Learn</span><div class="seg"><button type="button" data-l="act">Activation</button><button type="button" data-l="loss">Loss</button><button type="button" data-l="opt">Optimizer</button><button type="button" data-l="limit">Limits</button></div></div><div id="controls"></div><ol id="steps"></ol><button type="button" id="go-next"></button><p id="note" aria-live="polite"></p></main>
+<section id="go" aria-label="Playback"><button type="button" class="round" data-reset></button><button type="button" class="round play" data-play></button><button type="button" class="round" data-step></button><div class="seg" id="speed" role="group" aria-label="Speed"></div><span id="phase"></span></section>
+<section id="result" aria-label="Result"><div id="stats"></div><canvas class="map"></canvas><div id="out" hidden></div></section>
+<section id="inside" hidden><button type="button" class="round" data-d="-1" aria-label="Previous neuron">‹</button><h2></h2><button type="button" class="round" data-d="1" aria-label="Next neuron">›</button></section>
+<p id="fail" hidden>This page needs WebGL to draw in 3D. Turn on hardware acceleration in your browser settings, then reload.</p>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
