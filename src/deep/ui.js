@@ -25,7 +25,7 @@ export function deepPages(app, BUILD) {
   };
   const ALL = { ...BUILD, ...EXTRA };
   function go(i, first) {
-    step = i; S = P.steps[i]; $('#leadText').hidden = i > 0; trainer = null; const s = api.active; s.playing = false; s.full = false; s.from = 0; s.until = null; if (s.good) s.model = s.good; s.back = false; [...$('#steps').children].forEach((li, n) => { li.className = n < i ? 'past' : n === i ? 'now' : ''; li.firstChild.setAttribute('aria-expanded', n === i); });
+    step = i; S = P.steps[i]; $('#leadText').hidden = i > 0; trainer = null; const s = api.active; s.playing = false; s.full = false; s.from = 0; s.until = null; if (s.good) s.model = s.good; s.back = false; s.jump = go; [...$('#steps').children].forEach((li, n) => { li.className = n < i ? 'past' : n === i ? 'now' : ''; li.firstChild.setAttribute('aria-expanded', n === i); });
     S.enter(s); if (S.full) { s.full = true; s.load(); } world.motion = app.stage.motion && !calm.matches; const at = typeof S.view === 'function' ? S.view(s) : S.view; world.look(at, first); document.body.dataset.run = !!S.run;
     box.replaceChildren(); const home = $('#steps').children[i].lastChild; home.replaceChildren(el('p', '', S.text), box); refresh = S.controls.map(c => { const [row, f] = ALL[c.type](c, s, wake); box.append(row); return f; }); sync(); const t = S.next ?? P.next?.[1]; next.hidden = !t; next.textContent = t ?? ''; home.append(next); if (S.run && !calm.matches) s.toggle(); shown = null; if (!first) $('#steps').children[i].scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   }
@@ -37,7 +37,7 @@ export function deepPages(app, BUILD) {
   api.close = () => { if (!id) return; kept[id].step = step; api.active.playing = false; api.active.set = null; world.clear(); api.active = null; id = null; trainer = null; out.hidden = true; delete document.body.dataset.deep; };
   let shown = '', beat = 0; api.frame = dt => {
     const s = api.active; if (trainer?.on) { trainer.t.work(9); trainer.at += dt; if (trainer.at > 0.3 || trainer.t.done) { trainer.at = 0; s.use(trainer.t.model); snd('tick', 0.5, 1 - Math.min(1, trainer.t.ema / 3)); } if (trainer.t.done) { trainer.on = false; snd(trainer.t.acc > 0.9 ? 'good' : 'bad'); } sync(); }
-    s.tick(dt); world.tick(dt); beat += dt; if (beat > 0.12) { beat = 0; sync(); const o = s.out(), h = o ? `<b>${o.title}</b>${o.rows.map(([a, v, ok]) => `<span${ok ? ' class="want"' : ''}><em>${a}</em><i><u style="width:${Math.max(1, v * 100)}%"></u></i><output>${Math.round(v * 100)}%</output></span>`).join('')}<p>${o.note}</p>` : ''; if (h !== shown) { out.innerHTML = shown = h; out.hidden = !h; } }
+    s.tick(dt); world.tick(dt); beat += dt; if (beat > 0.12) { beat = 0; sync(); const o = s.out(), h = o?.html ? o.html : o ? `<b>${o.title}</b>${o.rows.map(([a, v, ok]) => `<span${ok ? ' class="want"' : ''}><em>${a}</em><i><u style="width:${Math.max(1, v * 100)}%"></u></i><output>${Math.round(v * 100)}%</output></span>`).join('')}<p>${o.note}</p>` : ''; if (h !== shown) { out.innerHTML = shown = h; out.hidden = !h; out.classList.toggle('sum', !!o?.html); } }
   };
   return api;
 }

@@ -10,7 +10,7 @@ See inside real neural networks in 3D. Change something and watch what happens.
 | ANN | Build a network step by step, then learn about activations, losses, optimizers and limits |
 | CNN | Slide filters over a digit, or draw your own |
 | RNN, LSTM, GRU | Open the memory cell, force its gates, and see what it forgets |
-| Transformer | Follow attention from word to word, through every head and layer |
+| Transformer | Walk through a small GPT with every weight in view, trace any number back to its sum, and let it write |
 
 Every network is real. They run and train in your browser, with no server. Sound can be turned off at the top right.
 
@@ -31,3 +31,5 @@ npm run dev
 - `src/deep` draws the CNN, RNN, LSTM, GRU and Transformer pages with three.js.
 
 The HCL GUVI logo belongs to its owner.
+
+The Transformer page was inspired by [LLM Visualization](https://bbycroft.net/llm) and [Transformer Explainer](https://poloclub.github.io/transformer-explainer/). All code and visuals here are our own.
